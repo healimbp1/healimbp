@@ -2363,23 +2363,67 @@ export async function updateColumnPage(col, slug) {
   }
 }
 
-// 8. 텔레그램 메시지 전송 헬퍼
-async function postTelegramMessage(botToken, chatId, text) {
-  const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+// 8. 텔레그램 API 공통 호출 및 메시지 전송 헬퍼
+async function callTelegramApi(botToken, method, payload, isJson = false) {
+  const res = await fetch(`https://api.telegram.org/bot${botToken}/${method}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      chat_id: chatId,
-      text: text,
-      parse_mode: 'HTML',
-      disable_web_page_preview: false
-    })
+    headers: isJson ? { 'Content-Type': 'application/json' } : undefined,
+    body: isJson ? JSON.stringify(payload) : payload
   });
-  const data = await res.json();
-  if (!data.ok) {
-    throw new Error(`Telegram API Error: ${data.description}`);
+  let data = null;
+  try {
+    data = await res.json();
+  } catch {
+    throw new Error(`Telegram ${method} HTTP ${res.status}: Invalid JSON response`);
+  }
+  if (!res.ok || !data?.ok) {
+    throw new Error(`Telegram ${method} Error (${res.status}): ${data?.description || 'Unknown error'}`);
   }
   return data;
+}
+
+function truncateTelegramHtmlCaption(text, maxLen = 1000) {
+  if (!text || text.length <= maxLen) return text || '';
+  return text.slice(0, maxLen - 3) + '...';
+}
+
+function buildSafeTelegramCodeChunks(rawText, maxMessageLen = 4000) {
+  const chunks = [];
+  let remaining = (rawText || '').trim();
+  // Reserve room for prefix + <code>...</code>
+  const maxRawSlice = 3400;
+
+  while (remaining.length > 0) {
+    let sliceLen = Math.min(remaining.length, maxRawSlice);
+    if (sliceLen < remaining.length) {
+      const paraIdx = remaining.lastIndexOf('\n\n', sliceLen);
+      const lineIdx = remaining.lastIndexOf('\n', sliceLen);
+      if (paraIdx > 1000) sliceLen = paraIdx;
+      else if (lineIdx > 1000) sliceLen = lineIdx;
+    }
+
+    let candidate = remaining.slice(0, sliceLen);
+    // Shrink if HTML entity expansion (&amp;, &lt;, &gt;) pushes it past Telegram's 4096-char limit
+    while (escapeHtml(candidate).length > maxMessageLen - 120 && candidate.length > 200) {
+      sliceLen = Math.floor(candidate.length * 0.85);
+      const lineIdx = remaining.lastIndexOf('\n', sliceLen);
+      sliceLen = lineIdx > 100 ? lineIdx : sliceLen;
+      candidate = remaining.slice(0, sliceLen);
+    }
+
+    chunks.push(candidate.trim());
+    remaining = remaining.slice(candidate.length).trim();
+  }
+  return chunks;
+}
+
+async function postTelegramMessage(botToken, chatId, text) {
+  return callTelegramApi(botToken, 'sendMessage', {
+    chat_id: chatId,
+    text: text,
+    parse_mode: 'HTML',
+    disable_web_page_preview: false
+  }, true);
 }
 
 // 9. 텔레그램 알림 발송 (구글 SEO 중복문서 방지 & 티스토리 차별화 패키지)
@@ -2447,41 +2491,38 @@ export async function sendTelegramNotification(column, slug, target = null) {
   try {
     // 1) 고화질 100% 매칭 대표 썸네일 사진 전송
     if (hasThumb) {
-      const thumbBuffer = fs.readFileSync(absThumbPath);
-      const thumbExt = path.extname(absThumbPath).toLowerCase() === '.png' ? 'png' : 'jpg';
-      const thumbMime = thumbExt === 'png' ? 'image/png' : 'image/jpeg';
-      const thumbFileName = `thumbnail_${slug}.${thumbExt}`;
+      try {
+        const thumbBuffer = fs.readFileSync(absThumbPath);
+        const thumbExt = path.extname(absThumbPath).toLowerCase() === '.png' ? 'png' : 'jpg';
+        const thumbMime = thumbExt === 'png' ? 'image/png' : 'image/jpeg';
+        const thumbFileName = `thumbnail_${slug}.${thumbExt}`;
 
-      const photoCaption = `🖼️ <b>[티스토리 1:1 매칭 썸네일]</b>\n\n` +
-        `📝 <b>칼럼 제목:</b> <code>${escapeHtml(column.title)}</code>\n` +
-        `📂 <b>진료 분야:</b> ${escapeHtml(column.categoryName)}\n` +
-        `🏷️ <b>추천 태그:</b> <code>${escapeHtml(tTags)}</code>\n\n` +
-        `💡 <i>구글 중복문서 방지를 위해 아래 대본의 2️⃣번 또는 3️⃣번 추천 제목으로 등록하세요.</i>`;
+        const safeTags = tTags.length > 260 ? tTags.slice(0, 257) + '...' : tTags;
+        const photoCaption = truncateTelegramHtmlCaption(
+          `🖼️ <b>[티스토리 1:1 매칭 썸네일]</b>\n\n` +
+          `📝 <b>칼럼 제목:</b> <code>${escapeHtml(column.title)}</code>\n` +
+          `📂 <b>진료 분야:</b> ${escapeHtml(column.categoryName)}\n` +
+          `🏷️ <b>추천 태그:</b> <code>${escapeHtml(safeTags)}</code>\n\n` +
+          `💡 <i>구글 중복문서 방지를 위해 아래 대본의 2️⃣번 또는 3️⃣번 추천 제목으로 등록하세요.</i>`,
+          1020
+        );
 
-      const photoFormData = new FormData();
-      photoFormData.append('chat_id', chatId);
-      photoFormData.append('caption', photoCaption);
-      photoFormData.append('parse_mode', 'HTML');
-      photoFormData.append('photo', new Blob([thumbBuffer], { type: thumbMime }), thumbFileName);
+        const photoFormData = new FormData();
+        photoFormData.append('chat_id', chatId);
+        photoFormData.append('caption', photoCaption);
+        photoFormData.append('parse_mode', 'HTML');
+        photoFormData.append('photo', new Blob([thumbBuffer], { type: thumbMime }), thumbFileName);
 
-      await fetch(`https://api.telegram.org/bot${botToken}/sendPhoto`, {
-        method: 'POST',
-        body: photoFormData
-      });
-      console.log('[Auto-Column SEO] Telegram 1/3 (대표 썸네일 사진) 전송 완료!');
-      await new Promise(r => setTimeout(r, 600));
+        await callTelegramApi(botToken, 'sendPhoto', photoFormData, false);
+        console.log('[Auto-Column SEO] Telegram 1/3 (대표 썸네일 사진) 전송 완료!');
+        await new Promise(r => setTimeout(r, 600));
+      } catch (photoErr) {
+        console.error('[Auto-Column SEO] Telegram 1/3 (대표 썸네일 사진) 전송 실패:', photoErr.message);
+      }
     }
 
-    // 2) 0% 마크다운 볼드 맞춤 대본 전송 (4,000자 분할 지원)
-    const chunks = [];
-    let remaining = tScript;
-    while (remaining.length > 3800) {
-      let splitIdx = remaining.lastIndexOf('\n\n', 3800);
-      if (splitIdx === -1) splitIdx = 3800;
-      chunks.push(remaining.slice(0, splitIdx));
-      remaining = remaining.slice(splitIdx).trim();
-    }
-    if (remaining.length > 0) chunks.push(remaining);
+    // 2) 0% 마크다운 볼드 맞춤 대본 전송 (HTML 이스케이프 확장까지 고려한 4,096자 안전 분할)
+    const chunks = buildSafeTelegramCodeChunks(tScript, 4000);
 
     for (let i = 0; i < chunks.length; i++) {
       const chunkText = chunks[i];
@@ -2502,13 +2543,10 @@ export async function sendTelegramNotification(column, slug, target = null) {
       const blob = new Blob([tistoryHtml], { type: 'text/html;charset=utf-8' });
       formData.append('document', blob, `tistory_${slug}.html`);
 
-      await fetch(`https://api.telegram.org/bot${botToken}/sendDocument`, {
-        method: 'POST',
-        body: formData
-      });
+      await callTelegramApi(botToken, 'sendDocument', formData, false);
       console.log('[Auto-Column SEO] Telegram 3/3 (티스토리 HTML 문서 첨부) 전송 완료!');
     } catch (docErr) {
-      console.warn('[Auto-Column SEO] Telegram HTML 문서 첨부 전송 건너뜀/실패:', docErr.message);
+      console.error('[Auto-Column SEO] Telegram HTML 문서 첨부 전송 실패:', docErr.message);
     }
 
     console.log('[Auto-Column SEO] Telegram 알림 및 차별화 티스토리 대본이 성공적으로 전송되었습니다!');

@@ -35,7 +35,7 @@ export function parseMasterColumn(mdContent, slug) {
     const vLines = voiceMatch[1].match(/<div class="voice-line">([\s\S]*?)<\/div>/gi) || [];
     vLines.forEach(l => {
       const clean = stripHtml(l);
-      if (clean) voiceLines.push(clean);
+      if (clean && !/^작성\s*:/.test(clean)) voiceLines.push(clean);
     });
   }
 
@@ -93,10 +93,12 @@ export function parseMasterColumn(mdContent, slug) {
     const faqs = [];
 
     // Check which component exists in this section:
+    let matchedComponent = false;
     if (cleanChunk.includes('bg-[#F2F7F4]')) {
       // Section 1: Flowchart
       const m = cleanChunk.match(/<div class="[^"]*bg-\[#F2F7F4\][\s\S]*?<\/div>\s*<\/div>/i);
       if (m) {
+        matchedComponent = true;
         const ftMatch = m[0].match(/<div class="[^"]*text-\[#2F5D50\][^"]*">(.*?)<\/div>/i);
         if (ftMatch) flowTitle = stripHtml(ftMatch[1]);
         const stepMatches = m[0].match(/<span class="bg-\[#202947\][^>]*>(.*?)<\/span>/gi) || [];
@@ -108,10 +110,11 @@ export function parseMasterColumn(mdContent, slug) {
         beforeParagraphs = before.split(/\r?\n\r?\n+/).map(stripHtml).filter(Boolean);
         afterParagraphs = after.split(/\r?\n\r?\n+/).map(stripHtml).filter(Boolean);
       }
-    } else if (cleanChunk.includes('bg-[#FAFBF9]')) {
+    } else if (cleanChunk.includes('bg-[#FAFBF9]') && cleanChunk.includes('<ul')) {
       // Section 2: Checklist
       const m = cleanChunk.match(/<div class="[^"]*bg-\[#FAFBF9\][\s\S]*?<\/ul>\s*<\/div>/i);
       if (m) {
+        matchedComponent = true;
         const ctMatch = m[0].match(/<div class="font-extrabold[^>]*>([\s\S]*?)<\/div>/i) ||
                         m[0].match(/<span>(진료실에서[^<]+)<\/span>/i);
         if (ctMatch) checkTitle = stripHtml(ctMatch[1]);
@@ -124,10 +127,11 @@ export function parseMasterColumn(mdContent, slug) {
         beforeParagraphs = before.split(/\r?\n\r?\n+/).map(stripHtml).filter(Boolean);
         afterParagraphs = after.split(/\r?\n\r?\n+/).map(stripHtml).filter(Boolean);
       }
-    } else if (cleanChunk.includes('border-[#2F5D50]/30') || cleanChunk.includes('border-[#2F5D50]')) {
+    } else if (cleanChunk.includes('border-2 border-[#2F5D50]')) {
       // Section 3: Research
       const m = cleanChunk.match(/<div class="[^"]*border-2 border-\[#2F5D50\][\s\S]*?<\/div>\s*<\/div>/i);
       if (m) {
+        matchedComponent = true;
         const rtMatch = m[0].match(/<span>(임상 연구[^<]*|학술 연구[^<]*)<\/span>/i);
         if (rtMatch) researchTitle = stripHtml(rtMatch[1]);
         const itemDivs = m[0].match(/<div class="flex items-start gap-2[^>]*>([\s\S]*?)<\/div>/gi) || [];
@@ -149,6 +153,7 @@ export function parseMasterColumn(mdContent, slug) {
       const m = cleanChunk.match(/<div class="grid grid-cols-1 gap-4[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/i) ||
                 cleanChunk.match(/<div class="grid grid-cols-1 gap-4[\s\S]*?(?=\r?\n\r?\n따라서|\n---|$)/i);
       if (m) {
+        matchedComponent = true;
         const cardBlocks = m[0].split(/(?=<div class="p-5 bg-\[#F9FAF8\])/i).slice(1);
         for (const cb of cardBlocks) {
           const icon = (cb.match(/<span class="text-xl">([^<]+)<\/span>/i) || [])[1] || '🌿';
@@ -170,6 +175,7 @@ export function parseMasterColumn(mdContent, slug) {
       const m = cleanChunk.match(/<div class="grid grid-cols-1 md:grid-cols-2[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/i) ||
                 cleanChunk.match(/<div class="grid grid-cols-1 md:grid-cols-2[\s\S]*?(?=\r?\n\r?\n이처럼|\n---|$)/i);
       if (m) {
+        matchedComponent = true;
         const solBlocks = m[0].split(/(?=<div class="bg-white rounded-2xl)/i).slice(1);
         for (const sb of solBlocks) {
           const badge = stripHtml((sb.match(/<span class="text-xs font-bold text-\[#B4C2DC\]">([^<]+)<\/span>/i) || [])[1] || '');
@@ -191,6 +197,7 @@ export function parseMasterColumn(mdContent, slug) {
       const m = cleanChunk.match(/<div class="space-y-4 my-6[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/i) ||
                 cleanChunk.match(/<div class="space-y-4 my-6[\s\S]*?(?=\n---|<div class="my-8|$)/i);
       if (m) {
+        matchedComponent = true;
         const qCardBlocks = m[0].split(/(?=<div class="p-5 bg-white)/i).slice(1);
         for (const qb of qCardBlocks) {
           const qNum = stripHtml((qb.match(/<span class="bg-\[#2F5D50\][^>]*>(Q\d+)<\/span>/i) || [])[1] || 'Q');
@@ -207,7 +214,9 @@ export function parseMasterColumn(mdContent, slug) {
         beforeParagraphs = before.split(/\r?\n\r?\n+/).map(stripHtml).filter(Boolean);
         afterParagraphs = after.split(/\r?\n\r?\n+/).map(stripHtml).filter(Boolean);
       }
-    } else {
+    }
+
+    if (!matchedComponent) {
       afterParagraphs = cleanChunk.split(/\r?\n\r?\n+/).map(stripHtml).filter(Boolean);
     }
 

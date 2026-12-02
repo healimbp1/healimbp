@@ -24,7 +24,7 @@ export function formatLeadConclusion(summary, introParagraphs, title, category) 
     source = introParagraphs[0];
   }
   if (!source) {
-    return `${category || '신경정신과 질환'}은 단순 심리나 기질적 파손이 아닌 뇌 자율신경계와 신경전달물질의 기능적 과부하가 핵심 원인입니다. 1:1 맞춤 한방 치료로 신경계 자생력을 복원하면 4~12주 내 충분히 회복될 수 있습니다.`;
+    return `${category || '신경정신과 질환'}은 단순 심리나 기질적 파손이 아닌 뇌 자율신경계와 신경전달물질의 기능적 과부하가 핵심 원인입니다. 1:1 맞춤 한방 치료로 신경계 자생력을 복원하면 충분히 회복될 수 있습니다.`;
   }
   let clean = source.replace(/[*_#`]/g, '').replace(/\s+/g, ' ').trim();
   if (clean.length > 195) {
@@ -77,6 +77,43 @@ function cleanTextForHtml(text) {
     .replace(/&rsquo;/g, '’')
     .replace(/&nbsp;/g, ' ')
     .trim();
+}
+
+function renderParagraphOrBlockHtml(block) {
+  if (!block) return '';
+  const trimmed = block.trim();
+  const lines = trimmed.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+  // Markdown Table -> Styled HTML Table
+  if (lines.length >= 2 && lines[0].startsWith('|') && /^\|[\s:-]+\|/.test(lines[1])) {
+    const parseRow = row => row.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+    const headers = parseRow(lines[0]);
+    const bodyRows = lines.slice(2).filter(l => l.startsWith('|')).map(parseRow);
+    return `    <div style="overflow-x: auto; margin: 18px 0 24px 0;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.7; background-color: #ffffff; border: 1px solid #DDE6E1; border-radius: 10px; overflow: hidden;">
+        <thead>
+          <tr style="background-color: #2F5D50; color: #ffffff;">
+            ${headers.map(h => `<th style="padding: 12px 14px; text-align: left; font-weight: 700; border-bottom: 1px solid #DDE6E1;">${cleanTextForHtml(h)}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${bodyRows.map((row, rIdx) => `
+          <tr style="background-color: ${rIdx % 2 === 0 ? '#FAFBF9' : '#ffffff'};">
+            ${row.map(cell => `<td style="padding: 11px 14px; color: #374151; border-bottom: 1px solid #E5EAE7; vertical-align: top;">${cleanTextForHtml(cell)}</td>`).join('')}
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>\n`;
+  }
+
+  // Markdown Bullet List -> Styled HTML List
+  if (lines.length >= 1 && lines.every(l => /^[-•]\s+/.test(l))) {
+    return `    <ul style="margin: 0 0 18px 0; padding-left: 22px; font-size: 15.5px; line-height: 1.85; color: #374151;">
+      ${lines.map(l => `<li style="margin-bottom: 8px; word-break: keep-all;">${cleanTextForHtml(l.replace(/^[-•]\s+/, ''))}</li>`).join('\n      ')}
+    </ul>\n`;
+  }
+
+  return `    <p style="font-size: 16px; line-height: 1.9; color: #374151; margin: 0 0 18px 0; word-break: keep-all;">${cleanTextForHtml(trimmed)}</p>\n`;
 }
 
 function formatLabel(label, secNum) {
@@ -141,14 +178,14 @@ export function renderMasterColumnToTistoryHtml(data) {
     const sec = sections[i];
     const secNum = String(i + 1).padStart(2, '0');
     const labelText = `${formatLabel(sec.label, secNum)} ${secNum}`;
-    const headingText = cleanTextForHtml(sec.heading);
+    const headingText = cleanTextForHtml(sec.heading).replace(/^\d+\.\s*/, '').trim();
 
     let secBodyHtml = '';
 
     // 1. Before Paragraphs (Intro before box)
     if (sec.beforeParagraphs && sec.beforeParagraphs.length > 0) {
       sec.beforeParagraphs.forEach(p => {
-        secBodyHtml += `    <p style="font-size: 16px; line-height: 1.9; color: #374151; margin: 0 0 18px 0; word-break: keep-all;">${cleanTextForHtml(p)}</p>\n`;
+        secBodyHtml += renderParagraphOrBlockHtml(p);
       });
     }
 
@@ -236,7 +273,7 @@ export function renderMasterColumnToTistoryHtml(data) {
     if (sec.solutions && sec.solutions.length > 0) {
       secBodyHtml += `
     <!-- 해아림 통합 솔루션 2대 카드 -->
-    <h3 style="font-size: 16px; font-weight: 800; color: #1E4638; margin: 24px 0 12px 0;">🎯 해아림 1:1 맞춤 통합 치료 솔루션 (초기 4-8주 집중 치료 & 주 1-2회)</h3>
+    <h3 style="font-size: 16px; font-weight: 800; color: #1E4638; margin: 24px 0 12px 0;">🎯 해아림 1:1 맞춤 통합 치료 솔루션</h3>
     <div style="margin: 0 0 24px 0; display: flex; flex-direction: column; gap: 14px;">
       ${sec.solutions.map(s => `
         <div style="background-color: #ffffff; border: 1px solid #DDE6E1; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.03);">
@@ -289,7 +326,7 @@ export function renderMasterColumnToTistoryHtml(data) {
     // 8. After Paragraphs (Concluding summary)
     if (sec.afterParagraphs && sec.afterParagraphs.length > 0) {
       sec.afterParagraphs.forEach(p => {
-        secBodyHtml += `    <p style="font-size: 16px; line-height: 1.9; color: #374151; margin: 0 0 18px 0; word-break: keep-all;">${cleanTextForHtml(p)}</p>\n`;
+        secBodyHtml += renderParagraphOrBlockHtml(p);
       });
     }
 
@@ -668,7 +705,7 @@ export function renderMasterColumnToPlainText(data, index = 0) {
 
     // 6. Solutions
     if (sec.solutions && sec.solutions.length > 0) {
-      lines.push(`[🎯 해아림 1:1 맞춤 통합 솔루션 (초기 4-8주 집중 치료 & 주 1-2회)]`);
+      lines.push(`[🎯 해아림 1:1 맞춤 통합 솔루션]`);
       sec.solutions.forEach(s => {
         lines.push(`[${cleanTextForPlain(s.badge)}] ${cleanTextForPlain(s.title)}`);
         lines.push(`  • ${cleanTextForPlain(s.desc)}`);
