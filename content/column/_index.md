@@ -58,7 +58,32 @@ sections:
             <!-- 칼럼 카드 그리드 (페이지별 8개씩 분할 노출) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 min-h-[400px]" id="column-grid">
 
-              <!-- [칼럼 #1 | 공황 · 불안 & 강박증] 운전공포증 및 폐쇄공간 패닉, [인천 삼산동 공황] 한의학적 원인과 관리법, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #1 | 불면증 · 수면장애] 얼굴로 열이 솟구치고 땀이 비 오듯 흘러 깨는 갱년기 불면증 다스리기, 원인과 치료법은 무엇일까? -->
+              <article class="column-item insomnia heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="insomnia">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="heal-tag bg-[#EAF3EF] text-[#2F5D50] font-bold">불면증 · 수면장애</span>
+                    <span class="text-xs text-[#68736E]">2026-12-13 • 권형근 원장 칼럼</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-[#26332E] leading-snug cursor-pointer hover:text-[#2F5D50] transition">
+                    <a href="/column/post-2026-12-13-insomnia-0197/" class="hover:underline">
+                      얼굴로 열이 솟구치고 땀이 비 오듯 흘러 깨는 갱년기 불면증 다스리기, 원인과 치료법은 무엇일까?
+                    </a>
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#53615B] leading-relaxed line-clamp-3">
+                    불면증 · 수면장애 증상으로 고통받는 환자분들과 보호자분들을 위한 권형근 대표원장의 신경학적 원인 분석 및 근본 한방 치료 가이드입니다.
+                  </p>
+                </div>
+                <div class="pt-3 border-t border-[#F2F7F4] flex items-center justify-between">
+                  <span class="text-[11px] text-[#68736E]">• 불면증 • 불면증치료</span>
+                  <a href="/column/post-2026-12-13-insomnia-0197/" class="inline-flex items-center gap-1 text-xs font-bold text-[#2F5D50] bg-[#EAF3EF] px-3 py-1.5 rounded-lg hover:bg-[#2F5D50] hover:text-white transition shrink-0 ml-2">
+                    <span>칼럼 전문 읽기</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                  </a>
+                </div>
+              </article>
+
+              <!-- [칼럼 #2 | 공황 · 불안 & 강박증] 운전공포증 및 폐쇄공간 패닉, [인천 삼산동 공황] 한의학적 원인과 관리법, 원인과 치료법은 무엇일까? -->
               <article class="column-item panic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="panic">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -83,7 +108,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #2 | 신체화 & 담적·두통·턱관절] 위경련 및 평활근 긴장 완화, [시흥 배곧 신체화] 한의학적 원인과 관리법, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #3 | 신체화 & 담적·두통·턱관절] 위경련 및 평활근 긴장 완화, [시흥 배곧 신체화] 한의학적 원인과 관리법, 원인과 치료법은 무엇일까? -->
               <article class="column-item somatic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="somatic">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -108,7 +133,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #3 | 우울증 · 화병 & 번아웃] 반복되는 불합격과 불안으로 머리가 굳어버린 취준생 뇌 에너지 회복, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #4 | 우울증 · 화병 & 번아웃] 반복되는 불합격과 불안으로 머리가 굳어버린 취준생 뇌 에너지 회복, 원인과 치료법은 무엇일까? -->
               <article class="column-item stress heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="stress">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -133,7 +158,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #4 | 자율신경 & 실신·어지럼증·이명] [인천 삼산동한의원 자율신경] 머리는 뜨겁고 발은 얼음장 같은 상열하한(上熱下寒)과 수승화강 치료, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #5 | 자율신경 & 실신·어지럼증·이명] [인천 삼산동한의원 자율신경] 머리는 뜨겁고 발은 얼음장 같은 상열하한(上熱下寒)과 수승화강 치료, 원인과 치료법은 무엇일까? -->
               <article class="column-item autonomic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="autonomic">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -158,7 +183,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #5 | 우울증 · 화병 & 번아웃] [인천 구월동한의원 우울증] 취업 준비생·수험생의 만성 좌절감과 뇌 브레인포그 극복 총명 요법, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #6 | 우울증 · 화병 & 번아웃] [인천 구월동한의원 우울증] 취업 준비생·수험생의 만성 좌절감과 뇌 브레인포그 극복 총명 요법, 원인과 치료법은 무엇일까? -->
               <article class="column-item stress heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="stress">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -183,7 +208,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #6 | 소아청소년 & 성인 ADHD·틱장애] 얼굴 찡그림과 욕설·괴성 틱이 동반되는 뚜렛증후군, 뇌 신경망 안정 치료, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #7 | 소아청소년 & 성인 ADHD·틱장애] 얼굴 찡그림과 욕설·괴성 틱이 동반되는 뚜렛증후군, 뇌 신경망 안정 치료, 원인과 치료법은 무엇일까? -->
               <article class="column-item tic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="tic">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -202,31 +227,6 @@ sections:
                 <div class="pt-3 border-t border-[#F2F7F4] flex items-center justify-between">
                   <span class="text-[11px] text-[#68736E]">• 소아청소년 • 소아청소년치료</span>
                   <a href="/column/post-2026-12-12-tic-4235/" class="inline-flex items-center gap-1 text-xs font-bold text-[#2F5D50] bg-[#EAF3EF] px-3 py-1.5 rounded-lg hover:bg-[#2F5D50] hover:text-white transition shrink-0 ml-2">
-                    <span>칼럼 전문 읽기</span>
-                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                  </a>
-                </div>
-              </article>
-
-              <!-- [칼럼 #7 | 불면증 · 수면장애] 얼굴로 열이 솟구치고 땀이 비 오듯 흘러 깨는 갱년기 불면증 다스리기, 원인과 치료법은 무엇일까? -->
-              <article class="column-item insomnia heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="insomnia">
-                <div class="space-y-2.5">
-                  <div class="flex items-center justify-between">
-                    <span class="heal-tag bg-[#EAF3EF] text-[#2F5D50] font-bold">불면증 · 수면장애</span>
-                    <span class="text-xs text-[#68736E]">2026-12-11 • 권형근 원장 칼럼</span>
-                  </div>
-                  <h3 class="text-base sm:text-lg font-extrabold text-[#26332E] leading-snug cursor-pointer hover:text-[#2F5D50] transition">
-                    <a href="/column/post-2026-12-11-insomnia-7027/" class="hover:underline">
-                      얼굴로 열이 솟구치고 땀이 비 오듯 흘러 깨는 갱년기 불면증 다스리기, 원인과 치료법은 무엇일까?
-                    </a>
-                  </h3>
-                  <p class="text-xs sm:text-sm text-[#53615B] leading-relaxed line-clamp-3">
-                    불면증 · 수면장애 증상으로 고통받는 환자분들과 보호자분들을 위한 권형근 대표원장의 신경학적 원인 분석 및 근본 한방 치료 가이드입니다.
-                  </p>
-                </div>
-                <div class="pt-3 border-t border-[#F2F7F4] flex items-center justify-between">
-                  <span class="text-[11px] text-[#68736E]">• 불면증 • 불면증치료</span>
-                  <a href="/column/post-2026-12-11-insomnia-7027/" class="inline-flex items-center gap-1 text-xs font-bold text-[#2F5D50] bg-[#EAF3EF] px-3 py-1.5 rounded-lg hover:bg-[#2F5D50] hover:text-white transition shrink-0 ml-2">
                     <span>칼럼 전문 읽기</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                   </a>
