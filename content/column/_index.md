@@ -183,7 +183,32 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #6 | 자율신경 & 실신·어지럼증·이명] 식후 저혈압 및 소화관 혈류 조절, [인천 청라 자율신경] 한의학적 원인과 관리법, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #6 | 소아청소년 & 성인 ADHD·틱장애] 얌전하지만 늘 딴생각에 빠져있는 조용한 ADHD, 뇌 각성도 깨우는 법, 원인과 치료법은 무엇일까? -->
+              <article class="column-item tic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="tic">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="heal-tag bg-[#EAF3EF] text-[#2F5D50] font-bold">소아청소년 & 성인 ADHD·틱장애</span>
+                    <span class="text-xs text-[#68736E]">2026-12-16 • 권형근 원장 칼럼</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-[#26332E] leading-snug cursor-pointer hover:text-[#2F5D50] transition">
+                    <a href="/column/post-2026-12-16-tic-2251/" class="hover:underline">
+                      얌전하지만 늘 딴생각에 빠져있는 조용한 ADHD, 뇌 각성도 깨우는 법, 원인과 치료법은 무엇일까?
+                    </a>
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#53615B] leading-relaxed line-clamp-3">
+                    소아청소년 & 성인 ADHD·틱장애 증상으로 고통받는 환자분들과 보호자분들을 위한 권형근 대표원장의 신경학적 원인 분석 및 근본 한방 치료 가이드입니다.
+                  </p>
+                </div>
+                <div class="pt-3 border-t border-[#F2F7F4] flex items-center justify-between">
+                  <span class="text-[11px] text-[#68736E]">• 소아청소년 • 소아청소년치료</span>
+                  <a href="/column/post-2026-12-16-tic-2251/" class="inline-flex items-center gap-1 text-xs font-bold text-[#2F5D50] bg-[#EAF3EF] px-3 py-1.5 rounded-lg hover:bg-[#2F5D50] hover:text-white transition shrink-0 ml-2">
+                    <span>칼럼 전문 읽기</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                  </a>
+                </div>
+              </article>
+
+              <!-- [칼럼 #7 | 자율신경 & 실신·어지럼증·이명] 식후 저혈압 및 소화관 혈류 조절, [인천 청라 자율신경] 한의학적 원인과 관리법, 원인과 치료법은 무엇일까? -->
               <article class="column-item autonomic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="autonomic">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -208,7 +233,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #7 | 우울증 · 화병 & 번아웃] [부천 중동한의원 우울증] 가슴 한가운데 전중혈(膻中穴) 통증과 응어리진 울화를 풀어주는 침구 치료, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #8 | 우울증 · 화병 & 번아웃] [부천 중동한의원 우울증] 가슴 한가운데 전중혈(膻中穴) 통증과 응어리진 울화를 풀어주는 침구 치료, 원인과 치료법은 무엇일까? -->
               <article class="column-item stress heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="stress">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -227,31 +252,6 @@ sections:
                 <div class="pt-3 border-t border-[#F2F7F4] flex items-center justify-between">
                   <span class="text-[11px] text-[#68736E]">• 부천 중동한의원 • 부평한의원</span>
                   <a href="/column/post-2026-12-15-stress-2258/" class="inline-flex items-center gap-1 text-xs font-bold text-[#2F5D50] bg-[#EAF3EF] px-3 py-1.5 rounded-lg hover:bg-[#2F5D50] hover:text-white transition shrink-0 ml-2">
-                    <span>칼럼 전문 읽기</span>
-                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                  </a>
-                </div>
-              </article>
-
-              <!-- [칼럼 #8 | 소아청소년 & 성인 ADHD·틱장애] 얌전하지만 늘 딴생각에 빠져있는 조용한 ADHD, 뇌 각성도 깨우는 법, 원인과 치료법은 무엇일까? -->
-              <article class="column-item tic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="tic">
-                <div class="space-y-2.5">
-                  <div class="flex items-center justify-between">
-                    <span class="heal-tag bg-[#EAF3EF] text-[#2F5D50] font-bold">소아청소년 & 성인 ADHD·틱장애</span>
-                    <span class="text-xs text-[#68736E]">2026-12-15 • 권형근 원장 칼럼</span>
-                  </div>
-                  <h3 class="text-base sm:text-lg font-extrabold text-[#26332E] leading-snug cursor-pointer hover:text-[#2F5D50] transition">
-                    <a href="/column/post-2026-12-15-tic-2640/" class="hover:underline">
-                      얌전하지만 늘 딴생각에 빠져있는 조용한 ADHD, 뇌 각성도 깨우는 법, 원인과 치료법은 무엇일까?
-                    </a>
-                  </h3>
-                  <p class="text-xs sm:text-sm text-[#53615B] leading-relaxed line-clamp-3">
-                    소아청소년 & 성인 ADHD·틱장애 증상으로 고통받는 환자분들과 보호자분들을 위한 권형근 대표원장의 신경학적 원인 분석 및 근본 한방 치료 가이드입니다.
-                  </p>
-                </div>
-                <div class="pt-3 border-t border-[#F2F7F4] flex items-center justify-between">
-                  <span class="text-[11px] text-[#68736E]">• 소아청소년 • 소아청소년치료</span>
-                  <a href="/column/post-2026-12-15-tic-2640/" class="inline-flex items-center gap-1 text-xs font-bold text-[#2F5D50] bg-[#EAF3EF] px-3 py-1.5 rounded-lg hover:bg-[#2F5D50] hover:text-white transition shrink-0 ml-2">
                     <span>칼럼 전문 읽기</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                   </a>
