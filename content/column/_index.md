@@ -58,7 +58,32 @@ sections:
             <!-- 칼럼 카드 그리드 (페이지별 8개씩 분할 노출) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 min-h-[400px]" id="column-grid">
 
-              <!-- [칼럼 #1 | 우울증 · 화병 & 번아웃] 목에 뭔가 걸린 듯 뱉어도 안 나오는 매핵기(梅核氣)와 가슴 답답한 화병 해법, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #1 | 신체화 & 담적·두통·턱관절] 담적병 및 신경성 위장장애, [시흥 은계 신체화] 한의학적 원인과 관리법, 원인과 치료법은 무엇일까? -->
+              <article class="column-item somatic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="somatic">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="heal-tag bg-[#EAF3EF] text-[#2F5D50] font-bold">신체화 & 담적·두통·턱관절</span>
+                    <span class="text-xs text-[#68736E]">2027-01-02 • 권형근 원장 칼럼</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-[#26332E] leading-snug cursor-pointer hover:text-[#2F5D50] transition">
+                    <a href="/column/post-2027-01-02-somatic-0542/" class="hover:underline">
+                      담적병 및 신경성 위장장애, [시흥 은계 신체화] 한의학적 원인과 관리법, 원인과 치료법은 무엇일까?
+                    </a>
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#53615B] leading-relaxed line-clamp-3">
+                    환자분들의 생생한 고통과 호소에 공감하며, 시흥 은계 생활권 환자를 위한 신체화 & 담적·두통·턱관절의 신경학적 원인과 한의학적 관리법을 정리했습니다.
+                  </p>
+                </div>
+                <div class="pt-3 border-t border-[#F2F7F4] flex items-center justify-between">
+                  <span class="text-[11px] text-[#68736E]">• 시흥 은계한의원 • 인천한의원</span>
+                  <a href="/column/post-2027-01-02-somatic-0542/" class="inline-flex items-center gap-1 text-xs font-bold text-[#2F5D50] bg-[#EAF3EF] px-3 py-1.5 rounded-lg hover:bg-[#2F5D50] hover:text-white transition shrink-0 ml-2">
+                    <span>칼럼 전문 읽기</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                  </a>
+                </div>
+              </article>
+
+              <!-- [칼럼 #2 | 우울증 · 화병 & 번아웃] 목에 뭔가 걸린 듯 뱉어도 안 나오는 매핵기(梅核氣)와 가슴 답답한 화병 해법, 원인과 치료법은 무엇일까? -->
               <article class="column-item stress heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="stress">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -83,7 +108,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #2 | 자율신경 & 실신·어지럼증·이명] [인천 청라한의원 자율신경] 만성피로와 자율신경계 기능 저하의 관계, 한스셀리에 3단계 소진과 한방 치료, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #3 | 자율신경 & 실신·어지럼증·이명] [인천 청라한의원 자율신경] 만성피로와 자율신경계 기능 저하의 관계, 한스셀리에 3단계 소진과 한방 치료, 원인과 치료법은 무엇일까? -->
               <article class="column-item autonomic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="autonomic">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -108,7 +133,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #3 | 신체화 & 담적·두통·턱관절] [인천 간석동한의원 신체화] 위내시경은 정상인데 명치가 꽉 막히는 신경성 소화불량과 담적병(痰積病), 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #4 | 신체화 & 담적·두통·턱관절] [인천 간석동한의원 신체화] 위내시경은 정상인데 명치가 꽉 막히는 신경성 소화불량과 담적병(痰積病), 원인과 치료법은 무엇일까? -->
               <article class="column-item somatic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="somatic">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -133,7 +158,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #4 | 소아청소년 & 성인 ADHD·틱장애] 아이의 잦은 눈 깜빡임과 코 찡긋, 혼내지 말고 뇌 기저핵 발달 살펴야 하는 이유, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #5 | 소아청소년 & 성인 ADHD·틱장애] 아이의 잦은 눈 깜빡임과 코 찡긋, 혼내지 말고 뇌 기저핵 발달 살펴야 하는 이유, 원인과 치료법은 무엇일까? -->
               <article class="column-item tic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="tic">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -158,7 +183,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #5 | 불면증 · 수면장애] 수면제 끊고 스스로 잠드는 뇌 자생력 회복법 (약물 내성·반동불안 극복), 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #6 | 불면증 · 수면장애] 수면제 끊고 스스로 잠드는 뇌 자생력 회복법 (약물 내성·반동불안 극복), 원인과 치료법은 무엇일까? -->
               <article class="column-item insomnia heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="insomnia">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -183,7 +208,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #6 | 공황 · 불안 & 강박증] 24시간 지속되는 예기불안 차단, [김포 검단 공황] 한의학적 원인과 관리법, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #7 | 공황 · 불안 & 강박증] 24시간 지속되는 예기불안 차단, [김포 검단 공황] 한의학적 원인과 관리법, 원인과 치료법은 무엇일까? -->
               <article class="column-item panic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="panic">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -208,7 +233,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #7 | 신체화 & 담적·두통·턱관절] 신체화 장애 및 통증 역치 조절, [시흥 목감 신체화] 한의학적 원인과 관리법, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #8 | 신체화 & 담적·두통·턱관절] 신체화 장애 및 통증 역치 조절, [시흥 목감 신체화] 한의학적 원인과 관리법, 원인과 치료법은 무엇일까? -->
               <article class="column-item somatic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="somatic">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -233,7 +258,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #8 | 우울증 · 화병 & 번아웃] 출근길 지하철만 타면 퇴사하고 싶은 번아웃 증후군, 지친 뇌 에너지 충전법, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #9 | 우울증 · 화병 & 번아웃] 출근길 지하철만 타면 퇴사하고 싶은 번아웃 증후군, 지친 뇌 에너지 충전법, 원인과 치료법은 무엇일까? -->
               <article class="column-item stress heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="stress">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -258,7 +283,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #9 | 자율신경 & 실신·어지럼증·이명] 미주신경성 실신 및 기립성 어지럼증, [김포 검단 자율신경] 한의학적 원인과 관리법, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #10 | 자율신경 & 실신·어지럼증·이명] 미주신경성 실신 및 기립성 어지럼증, [김포 검단 자율신경] 한의학적 원인과 관리법, 원인과 치료법은 무엇일까? -->
               <article class="column-item autonomic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="autonomic">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -283,7 +308,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #10 | 신체화 & 담적·두통·턱관절] [인천 서창동한의원 신체화] 검사상 이상 없다는데 온몸이 아픈 신체화장애와 만성 신경성 두통의 해법, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #11 | 신체화 & 담적·두통·턱관절] [인천 서창동한의원 신체화] 검사상 이상 없다는데 온몸이 아픈 신체화장애와 만성 신경성 두통의 해법, 원인과 치료법은 무엇일까? -->
               <article class="column-item somatic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="somatic">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -308,7 +333,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #11 | 소아청소년 & 성인 ADHD·틱장애] 수업 시간에 가만히 있지 못하고 산만한 아이, 전두엽 억제 브레이크 키우는 법, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #12 | 소아청소년 & 성인 ADHD·틱장애] 수업 시간에 가만히 있지 못하고 산만한 아이, 전두엽 억제 브레이크 키우는 법, 원인과 치료법은 무엇일까? -->
               <article class="column-item tic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="tic">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -333,7 +358,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #12 | 자율신경 & 실신·어지럼증·이명] [인천 간석동한의원 자율신경] 출퇴근길 갑자기 핑 돌고 쓰러지는 미주신경성 실신의 전조증상과 한방 치료, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #13 | 자율신경 & 실신·어지럼증·이명] [인천 간석동한의원 자율신경] 출퇴근길 갑자기 핑 돌고 쓰러지는 미주신경성 실신의 전조증상과 한방 치료, 원인과 치료법은 무엇일까? -->
               <article class="column-item autonomic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="autonomic">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -358,7 +383,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #13 | 불면증 · 수면장애] [부천 중동한의원 불면증] 수면제 의존 없이 깊은 잠드는 법, 뇌파 안정과 자생적 수면 리듬, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #14 | 불면증 · 수면장애] [부천 중동한의원 불면증] 수면제 의존 없이 깊은 잠드는 법, 뇌파 안정과 자생적 수면 리듬, 원인과 치료법은 무엇일까? -->
               <article class="column-item insomnia heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="insomnia">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -383,7 +408,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #14 | 공황 · 불안 & 강박증] 발작은 지나갔는데 왜 24시간 불안할까? 예기불안 차단하는 뇌 신경 치료, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #15 | 공황 · 불안 & 강박증] 발작은 지나갔는데 왜 24시간 불안할까? 예기불안 차단하는 뇌 신경 치료, 원인과 치료법은 무엇일까? -->
               <article class="column-item panic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="panic">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -408,7 +433,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #15 | 소아청소년 & 성인 ADHD·틱장애] 산만하고 충동적인 아이 집중력 향상, [김포 검단 소아청소년] 전두엽 억제 회로 강화 한방 치료, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #16 | 소아청소년 & 성인 ADHD·틱장애] 산만하고 충동적인 아이 집중력 향상, [김포 검단 소아청소년] 전두엽 억제 회로 강화 한방 치료, 원인과 치료법은 무엇일까? -->
               <article class="column-item tic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="tic">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -433,7 +458,7 @@ sections:
                 </div>
               </article>
 
-              <!-- [칼럼 #16 | 공황 · 불안 & 강박증] 공황발작 왔을 때 바로 살려내는 3분 응급 호흡법과 뇌 안정 한방 치료, 원인과 치료법은 무엇일까? -->
+              <!-- [칼럼 #17 | 공황 · 불안 & 강박증] 공황발작 왔을 때 바로 살려내는 3분 응급 호흡법과 뇌 안정 한방 치료, 원인과 치료법은 무엇일까? -->
               <article class="column-item panic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="panic">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
@@ -452,31 +477,6 @@ sections:
                 <div class="pt-3 border-t border-[#F2F7F4] flex items-center justify-between">
                   <span class="text-[11px] text-[#68736E]">• 공황 • 공황치료</span>
                   <a href="/column/post-2026-12-28-panic-1362/" class="inline-flex items-center gap-1 text-xs font-bold text-[#2F5D50] bg-[#EAF3EF] px-3 py-1.5 rounded-lg hover:bg-[#2F5D50] hover:text-white transition shrink-0 ml-2">
-                    <span>칼럼 전문 읽기</span>
-                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                  </a>
-                </div>
-              </article>
-
-              <!-- [칼럼 #17 | 신체화 & 담적·두통·턱관절] 담적병 및 신경성 위장장애, [시흥 은계 신체화] 한의학적 원인과 관리법, 원인과 치료법은 무엇일까? -->
-              <article class="column-item somatic heal-card space-y-4 bg-white flex flex-col justify-between border border-[#DDE6E1] hover:shadow-md transition" data-category="somatic">
-                <div class="space-y-2.5">
-                  <div class="flex items-center justify-between">
-                    <span class="heal-tag bg-[#EAF3EF] text-[#2F5D50] font-bold">신체화 & 담적·두통·턱관절</span>
-                    <span class="text-xs text-[#68736E]">2026-12-28 • 권형근 원장 칼럼</span>
-                  </div>
-                  <h3 class="text-base sm:text-lg font-extrabold text-[#26332E] leading-snug cursor-pointer hover:text-[#2F5D50] transition">
-                    <a href="/column/post-2026-12-28-somatic-9708/" class="hover:underline">
-                      담적병 및 신경성 위장장애, [시흥 은계 신체화] 한의학적 원인과 관리법, 원인과 치료법은 무엇일까?
-                    </a>
-                  </h3>
-                  <p class="text-xs sm:text-sm text-[#53615B] leading-relaxed line-clamp-3">
-                    환자분들의 생생한 고통과 호소에 공감하며, 시흥 은계 생활권 환자를 위한 신체화 & 담적·두통·턱관절의 신경학적 원인과 한의학적 관리법을 정리했습니다.
-                  </p>
-                </div>
-                <div class="pt-3 border-t border-[#F2F7F4] flex items-center justify-between">
-                  <span class="text-[11px] text-[#68736E]">• 시흥 은계한의원 • 인천한의원</span>
-                  <a href="/column/post-2026-12-28-somatic-9708/" class="inline-flex items-center gap-1 text-xs font-bold text-[#2F5D50] bg-[#EAF3EF] px-3 py-1.5 rounded-lg hover:bg-[#2F5D50] hover:text-white transition shrink-0 ml-2">
                     <span>칼럼 전문 읽기</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                   </a>
